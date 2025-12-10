@@ -1,0 +1,327 @@
+:root {
+  --bg: #ffffff;
+  --text: #000000;
+  --primary: #2b6cb0;
+}
+
+.dark {
+  --bg: #121212;
+  --text: #ffffff;
+  --primary: #90cdf4;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: var(--primary);
+  color: white;
+}
+
+nav a {
+  margin: 0 10px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+button {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 7px 14px;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+img {
+  max-width: 100%;
+  border-radius: 8px;
+  margin: 15px 0;
+}
+
+.search-bar {
+  width: 100%;
+  padding: 10px;
+  margin: 15px 0;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+// DARK MODE
+const toggleBtn = document.getElementById("toggleMode");
+toggleBtn.addEventListener("click", () => {
+  document.body.classList.toggle("dark");
+});
+
+// SEARCH BAR (filters page content)
+function searchContent() {
+  const input = document.getElementById("search").value.toLowerCase();
+  const elements = document.querySelectorAll(".search-item");
+
+  elements.forEach(el => {
+    el.style.display = el.innerText.toLowerCase().includes(input) ? "" : "none";
+  });
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Jewish Food & Tradition</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h2>Jewish Food & Culture</h2>
+  <div>
+    <input id="search" class="search-bar" type="text" onkeyup="searchContent()" placeholder="Search...">
+    <button id="toggleMode">Light/Dark</button>
+  </div>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="foods.html">Foods</a>
+  <a href="traditions.html">Traditions</a>
+  <a href="meanings.html">Meal Meanings</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="container">
+  <h1 class="search-item">Welcome to Jewish Food & Tradition</h1>
+  <p class="search-item">
+    Explore the rich cultural history, traditional meals, and deep meanings behind Jewish cuisine.
+  </p>
+  <img src="images/home.jpg" alt="Jewish food">
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Jewish Foods</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h2>Jewish Foods</h2>
+  <div>
+    <input id="search" class="search-bar" type="text" onkeyup="searchContent()" placeholder="Search food...">
+    <button id="toggleMode">Light/Dark</button>
+  </div>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="foods.html">Foods</a>
+  <a href="traditions.html">Traditions</a>
+  <a href="meanings.html">Meal Meanings</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="container">
+  <h1 class="search-item">Famous Jewish Foods</h1>
+
+  <h2 class="search-item">Challah Bread</h2>
+  <img src="images/challah.jpg">
+  <p class="search-item">A braided bread eaten on Shabbat and holidays.</p>
+
+  <h2 class="search-item">Latkes</h2>
+  <img src="images/latkes.jpg">
+  <p class="search-item">Potato pancakes eaten during Hanukkah.</p>
+
+  <h2 class="search-item">Matzo Ball Soup</h2>
+  <img src="images/matzo.jpg">
+  <p class="search-item">A traditional Passover dish.</p>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Jewish Traditions</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h2>Jewish Traditions</h2>
+  <div>
+    <input id="search" class="search-bar" type="text" onkeyup="searchContent()" placeholder="Search traditions...">
+    <button id="toggleMode">Light/Dark</button>
+  </div>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="foods.html">Foods</a>
+  <a href="traditions.html">Traditions</a>
+  <a href="meanings.html">Meal Meanings</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="container">
+  <h1 class="search-item">Jewish Cultural Traditions</h1>
+
+  <h2 class="search-item">Shabbat</h2>
+  <p class="search-item">A day of rest from Friday evening to Saturday night.</p>
+
+  <h2 class="search-item">Passover</h2>
+  <p class="search-item">Celebrates the Exodus from Egypt with symbolic foods.</p>
+
+  <h2 class="search-item">Hanukkah</h2>
+  <p class="search-item">Festival of Lights, with foods fried in oil.</p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Meal Meanings</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h2>Meal Meaning</h2>
+  <div>
+    <input id="search" class="search-bar" type="text" onkeyup="searchContent()" placeholder="Search meal meaning...">
+    <button id="toggleMode">Light/Dark</button>
+  </div>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="foods.html">Foods</a>
+  <a href="traditions.html">Traditions</a>
+  <a href="meanings.html">Meal Meanings</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="container">
+  <h1 class="search-item">Meaning Behind Traditional Meals</h1>
+
+  <h2 class="search-item">Challah</h2>
+  <p class="search-item">Symbolizes unity and the manna eaten in the desert.</p>
+
+  <h2 class="search-item">Matzo</h2>
+  <p class="search-item">Represents the haste during the escape from Egypt.</p>
+
+  <h2 class="search-item">Gefilte Fish</h2>
+  <p class="search-item">Originally a Shabbat food prepared in advance.</p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gallery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h2>Food Gallery</h2>
+  <div>
+    <input id="search" class="search-bar" type="text" onkeyup="searchContent()" placeholder="Search gallery...">
+    <button id="toggleMode">Light/Dark</button>
+  </div>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="foods.html">Foods</a>
+  <a href="traditions.html">Traditions</a>
+  <a href="meanings.html">Meal Meanings</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="container">
+  <h1 class="search-item">Jewish Food Gallery</h1>
+
+  <img class="search-item" src="images/challah.jpg">
+  <img class="search-item" src="images/latkes.jpg">
+  <img class="search-item" src="images/matzo.jpg">
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h2>Contact</h2>
+  <div>
+    <input id="search" class="search-bar" type="text" onkeyup="searchContent()" placeholder="Search contact...">
+    <button id="toggleMode">Light/Dark</button>
+  </div>
+</header>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="foods.html">Foods</a>
+  <a href="traditions.html">Traditions</a>
+  <a href="meanings.html">Meal Meanings</a>
+  <a href="gallery.html">Gallery</a>
+  <a href="contact.html">Contact</a>
+</nav>
+
+<div class="container">
+  <h1 class="search-item">Contact & Feedback</h1>
+
+  <p class="search-item">Have questions or feedback? Send a message!</p>
+
+  <form class="search-item">
+    <input type="text" placeholder="Your name" required><br><br>
+    <input type="email" placeholder="Email" required><br><br>
+    <textarea placeholder="Message" required></textarea><br><br>
+    <button>Send</button>
+  </form>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+/images/challah.jpg
+/images/latkes.jpg
+/images/matzo.jpg
+/images/home.jpg
